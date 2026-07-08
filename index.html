@@ -28,7 +28,7 @@ src="https://www.facebook.com/tr?id=1219377053489758&ev=PageView&noscript=1"/></
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;0,800;1,700;1,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,700;0,800;1,700&display=swap" rel="stylesheet">
 
 <style>
   @property --ba{syntax:'<angle>';inherits:false;initial-value:0deg}
@@ -46,17 +46,15 @@ src="https://www.facebook.com/tr?id=1219377053489758&ev=PageView&noscript=1"/></
   /* ---------- Barre de progression ---------- */
   .progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:100;background:linear-gradient(90deg,var(--violet),var(--lavande-mid));box-shadow:0 0 12px rgba(124,58,237,.7)}
 
-  /* ---------- Halos animés ---------- */
-  .glow{position:fixed;width:540px;height:540px;border-radius:50%;filter:blur(120px);opacity:.4;z-index:0;pointer-events:none}
-  .glow.a{background:var(--violet);top:-170px;left:-130px;animation:floatA 20s ease-in-out infinite}
-  .glow.b{background:var(--violet-d);bottom:-190px;right:-150px;animation:floatB 26s ease-in-out infinite}
-  @keyframes floatA{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(60px,40px) scale(1.12)}}
-  @keyframes floatB{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-50px,-30px) scale(1.08)}}
+  /* ---------- Halos (dégradé léger, sans blur coûteux = meilleur perf) ---------- */
+  body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:radial-gradient(46% 38% at 12% 2%,rgba(124,58,237,.22),transparent 62%),
+               radial-gradient(44% 42% at 92% 99%,rgba(109,40,217,.18),transparent 62%)}
 
   /* ---------- Hero ---------- */
   .hero{text-align:center;padding:72px 0 30px}
-  .pill{display:inline-flex;align-items:center;gap:9px;background:rgba(124,58,237,.16);border:1px solid rgba(196,181,253,.4);border-radius:100px;padding:9px 18px;font-family:'Open Sans',sans-serif;font-size:12px;font-weight:800;letter-spacing:.04em;color:#fff;margin-bottom:28px;cursor:pointer;backdrop-filter:blur(6px);transition:transform .15s,box-shadow .2s,background .2s}
-  .pill:hover{transform:translateY(-2px);background:rgba(124,58,237,.26);box-shadow:0 8px 24px rgba(124,58,237,.35)}
+  .pill{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--violet),var(--violet-d));border:2px solid rgba(255,255,255,.92);border-radius:12px;padding:14px 28px;font-family:'Open Sans',sans-serif;font-size:15px;font-weight:800;letter-spacing:-.01em;color:#fff;margin-bottom:28px;cursor:pointer;box-shadow:0 10px 26px rgba(124,58,237,.42);transition:transform .15s,box-shadow .2s}
+  .pill:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(124,58,237,.5)}
   .pill .dot{width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 0 0 rgba(52,211,153,.6);animation:dotPulse 2s infinite}
   @keyframes dotPulse{0%{box-shadow:0 0 0 0 rgba(52,211,153,.55)}70%{box-shadow:0 0 0 9px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
   h1{font-size:clamp(29px,5vw,48px);font-weight:800;letter-spacing:-.03em;line-height:1.1;margin-bottom:24px;text-shadow:0 0 60px rgba(124,58,237,.18)}
@@ -161,9 +159,8 @@ src="https://www.facebook.com/tr?id=1219377053489758&ev=PageView&noscript=1"/></
   /* ---------- Révélations au scroll ---------- */
   .js .reveal{opacity:0;transform:translateY(28px);filter:blur(6px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.8,.2,1),filter .75s ease}
   .reveal.is-visible{opacity:1;transform:none;filter:none}
-  .js .hero .pill{opacity:0;animation:fadeUp .7s ease forwards .1s}
-  .js .hero h1{opacity:0;animation:fadeUp .85s ease forwards .25s}
-  .js .hero .sub{opacity:0;animation:fadeUp .85s ease forwards .45s}
+  /* Hero affiché immédiatement (LCP rapide) — légère entrée sur la pastille seulement */
+  .js .hero .pill{opacity:0;animation:fadeUp .6s ease forwards .05s}
   @keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
   ul.checks.is-visible li{animation:fadeUp .55s ease both}
   ul.checks.is-visible li:nth-child(1){animation-delay:.05s}
@@ -224,14 +221,12 @@ src="https://www.facebook.com/tr?id=1219377053489758&ev=PageView&noscript=1"/></
 <!-- ============================================================== -->
 
 <div class="progress" id="progress"></div>
-<div class="glow a"></div>
-<div class="glow b"></div>
 
 <main>
   <!-- HERO -->
   <section class="hero">
     <div class="wrap">
-      <button class="pill js-open-form"><span class="dot"></span> Je veux décoder mon corps</button>
+      <button class="pill js-open-form">Je veux décoder mon corps</button>
       <h1>Tu as entre 22 et 40 ans, tu t'entraînes dur, et pourtant ton corps ne bouge plus : <span class="hl">obtiens enfin le physique athlétique</span> pour lequel tu t'entraînes déjà.</h1>
       <div class="sub">
         <p><em>Pas un plan de plus.</em></p>
@@ -379,7 +374,7 @@ src="https://www.facebook.com/tr?id=1219377053489758&ev=PageView&noscript=1"/></
         <input type="tel" name="telephone" placeholder="Numéro de téléphone" autocomplete="tel" required />
       </div>
       <p class="err" id="formErr">Merci de remplir tous les champs.</p>
-      <input type="hidden" name="source" value="landing-decode" />
+      <input type="hidden" name="source" value="optimisation" />
       <button type="submit" class="btn">J'ACCÈDE À LA MASTERCLASS<span class="btn-sub">100% gratuit</span></button>
       <p class="spam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg> Je HAIS le spam. Ton email ne sera jamais partagé.</p>
     </form>
@@ -392,7 +387,7 @@ src="https://www.facebook.com/tr?id=1219377053489758&ev=PageView&noscript=1"/></
   const closeBtn = document.getElementById('closeModal');
   const floatCta = document.getElementById('floatCta');
   function openModal(){ overlay.classList.add('open'); floatCta.classList.remove('show'); document.body.style.overflow='hidden'; if(window.innerWidth>560){ setTimeout(()=>overlay.querySelector('input').focus(),60); } }
-  function closeModal(){ overlay.classList.remove('open'); document.body.style.overflow=''; }
+  function closeModal(){ overlay.classList.remove('open'); document.body.style.overflow=''; floatCta.classList.add('show'); }
   document.querySelectorAll('.js-open-form').forEach(b=>b.addEventListener('click',openModal));
   closeBtn.addEventListener('click',closeModal);
   overlay.addEventListener('click',e=>{ if(e.target===overlay) closeModal(); });
@@ -413,16 +408,12 @@ src="https://www.facebook.com/tr?id=1219377053489758&ev=PageView&noscript=1"/></
     });
   });
 
-  // ----- Barre de progression + CTA flottant -----
-  const hero = document.querySelector('.hero');
+  // ----- Barre de progression + CTA flottant (visible dès l'ouverture) -----
   const progress = document.getElementById('progress');
+  floatCta.classList.add('show');
   window.addEventListener('scroll', ()=>{
     const h = document.documentElement;
-    const pct = h.scrollTop / (h.scrollHeight - h.clientHeight) * 100;
-    progress.style.width = pct + '%';
-    if(!overlay.classList.contains('open')){
-      floatCta.classList.toggle('show', window.scrollY > (hero.offsetHeight + 120));
-    }
+    progress.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
   }, {passive:true});
 
   // ----- Soumission -----
