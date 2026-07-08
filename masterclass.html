@@ -111,27 +111,7 @@ src="https://www.facebook.com/tr?id=1219377053489758&ev=PageView&noscript=1"/></
 <section class="testimonials">
   <div class="wrap">
     <h2 class="t-head">Elles n'ont pas fait plus. <span class="hl">Elles ont fait mieux.</span></h2>
-    <div class="tcard">
-      <img src="https://d1yei2z3i6k35z.cloudfront.net/3587297/69491e37d4381_30.png" alt="Résultat de L., cliente RECODE" loading="lazy" />
-      <div class="tbody">
-        <h4>L****, 33 ans</h4>
-        <p>3 ans de muscu, du CrossFit, de la pole dance… et aucune direction. Elle mangeait sain, elle s'entraînait dur, mais sans structure ni clarté : beaucoup d'efforts, aucune idée d'où aller. On a posé un cap et tout réaligné — training, diète, récup — vers ce qu'elle voulait vraiment : définition, fessiers. Aujourd'hui : un corps plus dessiné, des fessiers qui répondent — parce qu'enfin tout tirait dans la même direction.</p>
-      </div>
-    </div>
-    <div class="tcard">
-      <img src="https://d1yei2z3i6k35z.cloudfront.net/3587297/69491e976f633_65.png" alt="Résultat d'Axelle, cliente RECODE" loading="lazy" />
-      <div class="tbody">
-        <h4>Axelle, 29 ans</h4>
-        <p>6 entraînements par semaine sur un programme qui ne lui convenait pas. Plus de 2 ans de muscu, sportive, des programmes déjà suivis sérieusement — mais des exercices qui n'étaient pas faits pour elle et un volume mal réparti. Côté assiette, des bases solides mais imprécises. On a refait sa programmation pour son corps à elle et affiné sa diète. Aujourd'hui : des résultats à la hauteur de son investissement.</p>
-      </div>
-    </div>
-    <div class="tcard">
-      <img src="https://d1yei2z3i6k35z.cloudfront.net/3587297/6a3c2fb71ebcd7.20260553_2.png" alt="Résultat de Margot, cliente RECODE" loading="lazy" />
-      <div class="tbody">
-        <h4>Margot, 32 ans</h4>
-        <p>5 à 6 séances par semaine, et toujours pas les fessiers qu'elle voulait. Course, tennis de table, muscu : énormément de sport, mais rien d'optimisé et de l'énergie dispersée partout. On a recentré et structuré son entraînement et sa diète autour de son vrai objectif. Aujourd'hui : des fessiers qui ont enfin pris — pas plus, mieux.</p>
-      </div>
-    </div>
+    <div id="testi-list"></div>
   </div>
 </section>
 
@@ -141,17 +121,19 @@ src="https://www.facebook.com/tr?id=1219377053489758&ev=PageView&noscript=1"/></
   </div>
 </footer>
 
+<script src="assets/testimonials.js"></script>
 <script>
   // Injecte la vidéo si le lien est renseigné
   if(VIMEO_URL){
     document.getElementById('videoBox').innerHTML =
       '<iframe src="'+VIMEO_URL+'" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>';
   }
-  // CTA -> réservation
+  // Avant/après selon l'angle (?src=), et on transmet l'angle à la réservation
+  const SRC = recodeRenderTestimonials();
   document.getElementById('reserveBtn').addEventListener('click', function(e){
     e.preventDefault();
     if(window.fbq){ fbq('track','Schedule'); }
-    window.location.href = RESERVATION_URL;
+    window.location.href = './reservation.html' + (SRC ? '?src=' + SRC : '');
   });
 </script>
 </body>
